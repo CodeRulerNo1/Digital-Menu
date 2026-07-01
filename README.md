@@ -1,4 +1,4 @@
-# Bakers Café & Grill - Digital Menu
+Digital Menu
 
 A beautiful, responsive, mobile-first digital restaurant menu designed for seamless scanning and browsing. Built using HTML5, vanilla CSS (with a custom glassmorphism dark-theme design system), and JavaScript.
 
