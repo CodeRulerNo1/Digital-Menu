@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Menu</title>
+  <!-- SEO & Social Meta Tags -->
+  <meta name="description" content="Explore the exquisite digital menu o. Scan, order, and indulge in our fresh pizzas, specialty wraps, and artisanal beverages.">
+  <meta name="theme-color" content="#0B0F19">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Menu Header -->
+    <header class="menu-title-header">
+      <h1 class="menu-page-title">MENU</h1>
+    </header>
+
+    <!-- Search & Filter Controls (Sticky) -->
+    <section class="controls-section">
+      <div class="search-bar-container">
+        <i data-lucide="search" class="search-icon"></i>
+        <input type="text" id="menu-search-input" placeholder="Search delicious dishes, drinks..." aria-label="Search menu items">
+        <button id="clear-search-btn" class="clear-btn" style="display: none;"><i data-lucide="x"></i></button>
+      </div>
+
+      <!-- Quick Diet Filters -->
+      <div class="diet-filters-container">
+        <button id="filter-all-btn" class="diet-btn active" onclick="filterDiet('all')">
+          All
+        </button>
+        <button id="filter-veg-btn" class="diet-btn veg-btn" onclick="filterDiet('veg')">
+          <span class="diet-dot veg"></span> Veg Only
+        </button>
+        <button id="filter-nonveg-btn" class="diet-btn nonveg-btn" onclick="filterDiet('nonveg')">
+          <span class="diet-dot nonveg"></span> Non-Veg
+        </button>
+      </div>
+    </section>
+
+    <!-- Scrollable Categories Navigation (Sticky) -->
+    <nav class="categories-nav" id="categories-tabs-nav" aria-label="Menu categories">
+      <div class="categories-scroll" id="categories-scroll-wrapper">
+        <!-- Dynamic Category Tags injected here -->
+      </div>
+    </nav>
+
+    <!-- Menu Display Grid -->
+    <main class="menu-main">
+      <div id="menu-container" class="menu-grid">
+        <!-- Dynamic Menu Cards injected here -->
+      </div>
+      
+      <!-- Empty State -->
+      <div id="empty-state" class="empty-state" style="display: none;">
+        <i data-lucide="search-code" class="empty-icon"></i>
+        <h3>No dishes found</h3>
+        <p>Try adjusting your search or diet filters.</p>
+      </div>
+    </main>
+
+    <!-- Footer Branding -->
+    <footer class="app-footer">
+      <p class="prep-note"><i data-lucide="info"></i> Please allow 20-25 minutes for preparation. Longer on weekends.</p>
+      <p class="copyright">© </p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
