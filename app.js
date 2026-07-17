@@ -806,7 +806,7 @@ function renderMenu() {
       `;
       
       filteredItems.forEach(item => {
-        html += renderMenuItemCard(item);
+        html += renderMenuItemCard(item, category.name);
       });
       
       html += `
@@ -828,7 +828,7 @@ function renderMenu() {
 }
 
 /* Card rendering helper (Display only, no cart actions) */
-function renderMenuItemCard(item) {
+function renderMenuItemCard(item, categoryName) {
   const isMultiPrice = typeof item.price === 'object' && item.price !== null;
   const hasDescription = item.description && item.description.length > 0;
   
@@ -904,9 +904,12 @@ function renderMenuItemCard(item) {
     }
   }
 
+  const imgUrl = getItemImage(item, categoryName);
   return `
     <div class="menu-card no-actions">
-      ${badgeHTML}
+      <div class="menu-card-image">
+        <img src="${imgUrl}" alt="${item.name}" loading="lazy">
+      </div>
       <div class="menu-card-details">
         <div>
           <h3 class="menu-item-name">${item.name}</h3>
@@ -916,12 +919,109 @@ function renderMenuItemCard(item) {
           ${priceHTML}
         </div>
       </div>
+      ${badgeHTML}
     </div>
   `;
 }
 
 function capitalize(str) {
   return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+function getItemImage(item, categoryName) {
+  const name = item.name.toLowerCase();
+  const category = (categoryName || "").toLowerCase();
+  
+  // Specific keyword mapping
+  if (name.includes("pizza")) {
+    return "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("burger")) {
+    return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("fries") || name.includes("wedges")) {
+    return "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("sandwich")) {
+    return "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("taco") || name.includes("ting tong")) {
+    return "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("pasta") || name.includes("lasagna") || name.includes("spaghetti") || name.includes("fusilli")) {
+    return "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("wrap") || name.includes("roll") || name.includes("pita") || name.includes("falafel")) {
+    return "https://images.unsplash.com/photo-1626700051175-6518c4793f4f?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("omelette") || name.includes("egg") || name.includes("scrambled") || name.includes("sunny side")) {
+    return "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("soup")) {
+    return "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("salad")) {
+    return "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("coffee") || name.includes("latte") || name.includes("cappuccino") || name.includes("espresso") || name.includes("americano") || name.includes("mocha") || name.includes("flat white") || name.includes("chocolate")) {
+    if (category.includes("cold") || name.includes("cold") || name.includes("iced") || name.includes("frappe")) {
+      return "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=300&q=80";
+    }
+    return "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("mojito") || name.includes("drink") || name.includes("lemonade") || name.includes("shake") || name.includes("smoothie") || name.includes("colada") || name.includes("coke") || name.includes("tea") || name.includes("punch") || name.includes("sky") || name.includes("lagoon") || name.includes("spritzer") || name.includes("lava") || name.includes("cinderella") || name.includes("temple") || name.includes("magic") || name.includes("spirits") || name.includes("berrylicious")) {
+    return "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("waffle") || name.includes("churros") || name.includes("crepes") || name.includes("pancake")) {
+    return "https://images.unsplash.com/photo-1562376502-6f769499c886?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("tikka") || name.includes("kebab") || name.includes("broccoli") || name.includes("platter") || name.includes("fish") || name.includes("chicken") || name.includes("dal") || name.includes("paneer") || name.includes("roti") || name.includes("naan") || name.includes("parantha") || name.includes("raita") || name.includes("papad") || name.includes("mushroom do pyaza") || name.includes("mushroom taka tak")) {
+    if (category.includes("tandoori") || name.includes("tikka") || name.includes("kebab") || name.includes("amritsar")) {
+      return "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=80";
+    }
+    return "https://images.unsplash.com/photo-1585938338392-50a59970d8ee?auto=format&fit=crop&w=300&q=80";
+  }
+  if (name.includes("noodle") || name.includes("manchurian") || name.includes("fried rice") || name.includes("chilli garlic") || name.includes("hong kong") || name.includes("schezwan") || name.includes("lollipop") || name.includes("chopsuey") || name.includes("dim sum") || name.includes("thai")) {
+    return "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=300&q=80";
+  }
+  
+  // Category-based mapping fallbacks
+  if (category.includes("pizza")) {
+    return "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("burger")) {
+    return "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("dessert") || category.includes("sweet") || category.includes("churros")) {
+    return "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("pasta")) {
+    return "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("coffee")) {
+    return "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("beverage") || category.includes("drink") || category.includes("mocktail")) {
+    return "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("omelette")) {
+    return "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("wrap")) {
+    return "https://images.unsplash.com/photo-1626700051175-6518c4793f4f?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("chinese")) {
+    return "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("starter") || category.includes("sides") || category.includes("soup")) {
+    return "https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=300&q=80";
+  }
+  if (category.includes("sizzler")) {
+    return "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=80";
+  }
+  
+  // Default fallback food image
+  return "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=300&q=80";
 }
 
 /* ==========================================================================
